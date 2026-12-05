@@ -1,0 +1,3 @@
+Run python3 -m unittest discover -s tests before committing. Review status and diff, stage intended files only. Preserve user history and identity. Public assets must use demo data. Keep collection passive, local and unprivileged. Treat every process name as untrusted. Host counters never describe a single socket.
+
+Install in a venv before testing. Run python tests/browser.py for the actual Firefox interface. Use python -m benchmarks.engine for the synthetic sampler benchmark. Design rationale is under docs/decisions. Keep socket inventory, city projection, analytics and archive logic independently testable. Never attribute host counter rates to an individual road.
