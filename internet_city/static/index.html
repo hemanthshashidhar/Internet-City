@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <title>Internet City · Network atlas</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <img src="/mark.svg" alt="" width="34" height="34" />
+      <h1>Internet City</h1>
+      <span class="tag">See the internet you live in.</span
+      ><strong id="mode">CONNECTING</strong>
+    </header>
+    <main>
+      <section class="atlas">
+        <div class="title">
+          <small>NETWORK ATLAS</small>
+          <h2>Metropolitan view</h2>
+        </div>
+        <canvas
+          aria-label="Interactive isometric network city. Use the inventory for keyboard selection."
+        ></canvas>
+        <div class="tools">
+          <button id="reset">Reset view</button
+          ><label
+            >Detail
+            <select id="quality">
+              <option>Auto</option>
+              <option>Low</option>
+              <option>Balanced</option>
+              <option>High</option>
+            </select></label
+          >
+        </div>
+        <div class="legend">
+          <i></i> Application <i></i> Destination <i></i> Headquarters
+        </div>
+      </section>
+      <aside>
+        <small>OBSERVATION DECK</small>
+        <h2>Network activity</h2>
+        <p id="status" role="status">Connecting to collector…</p>
+        <div class="metrics">
+          <div><small>SOCKETS</small><b id="count">—</b></div>
+          <div><small>HOST ↓ / ↑</small><b id="rates">—</b></div>
+        </div>
+        <p id="alert" role="status"></p>
+        <label
+          >Search inventory<input
+            id="search"
+            type="search"
+            placeholder="Application or endpoint"
+        /></label>
+        <label
+          >Protocol
+          <select id="proto">
+            <option>All</option>
+            <option>TCP</option>
+            <option>UDP</option>
+          </select></label
+        >
+        <label
+          >Address scope
+          <select id="scope">
+            <option>All</option>
+            <option>Loopback</option>
+            <option>Link-local</option>
+            <option>Private range</option>
+            <option>Other network</option>
+            <option>Listening / unconnected</option>
+          </select></label
+        >
+        <details>
+          <summary>Map layers and diagnostics</summary>
+          <label
+            ><input id="apps" type="checkbox" checked /> Application
+            towers</label
+          ><label
+            ><input id="hosts" type="checkbox" checked /> Destination
+            towers</label
+          ><label
+            ><input id="roads" type="checkbox" checked /> Connection
+            routes</label
+          ><label><input id="labels" type="checkbox" /> Building labels</label
+          ><label><input id="dev" type="checkbox" /> Developer statistics</label
+          ><output id="diagnostics"></output>
+        </details>
+        <h3>Inspector</h3>
+        <button id="focus" hidden>Focus selection</button>
+        <button id="isolate" hidden>Isolate application</button>
+        <div id="inspect">Select a tower, route or socket.</div>
+        <h3>Socket inventory</h3>
+        <div id="list"></div>
+      </aside>
+    </main>
+    <footer>
+      <button id="pause">Pause</button
+      ><input
+        id="timeline"
+        type="range"
+        min="0"
+        max="0"
+        value="0"
+        aria-label="Recent samples"
+      /><button id="play">Replay</button
+      ><select id="speed" aria-label="Playback speed">
+        <option>1×</option>
+        <option>2×</option>
+        <option>4×</option></select
+      ><button id="help">Field guide</button>
+    </footer>
+    <dialog>
+      <h2>Reading the city</h2>
+      <p>
+        The gold headquarters marks your computer. Teal towers group visible
+        sockets by application name. Copper towers group remote addresses.
+        Height tracks the number of matching sockets. Select a route to inspect
+        its endpoints.
+      </p>
+      <p>
+        Light moves from application to destination to trace a relationship. It
+        illustrates neither packet timing nor traffic direction. The grid,
+        windows and foundations are scenery. Drag to orbit, Shift-drag to pan,
+        scroll to zoom.
+      </p>
+      <p>
+        Host rates use interface byte counters and can include loopback or
+        virtual interfaces. Sampling can miss brief connections. Process
+        ownership can be unavailable. Ports alone do not establish encryption or
+        application protocol.
+      </p>
+      <p>
+        The timeline holds the latest 60 received samples in browser memory.
+        Start with --privacy to mask identities before transmission. Restart
+        with --demo or --live to change sources.
+      </p>
+      <label
+        ><input id="history" type="checkbox" checked /> Keep recent samples in
+        memory</label
+      >
+      <p>
+        <button id="clear">Clear past samples</button>
+        <button id="picture">Save city PNG</button>
+        <button id="export">Export displayed sample</button>
+      </p>
+      <section id="archives" hidden>
+        <h3>Local archive</h3>
+        <p id="storage"></p>
+        <select id="saved" aria-label="Saved sample"></select>
+        <button id="load">Inspect sample</button>
+        <button id="erase">Clear disk history</button>
+      </section>
+      <button id="close">Close guide</button>
+    </dialog>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
