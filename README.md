@@ -1,8 +1,8 @@
 # Internet City
 
-**See the internet you live in.** Explore your Linux computer's visible network connections as an interactive city. Select an application tower to inspect its sockets, follow a route to a remote destination, or pause the city to investigate an earlier observation.
+**See the internet you live in.** Explore your Linux computer's visible network connections as an interactive city. Start from an application-to-destination map, inspect the sampled sockets in a sortable ledger, or switch to the city to explore the same observations spatially.
 
-![Internet City running its synthetic workload in Firefox](docs/assets/demo.png)
+![Internet City showing a searchable synthetic application-to-destination flow map](docs/assets/flow-map.png)
 
 ## Run locally
 
@@ -23,6 +23,14 @@ internet-city --demo --no-browser --port 0
 ```
 
 The default command starts live collection. Demo opens the same interface with a repeatable synthetic browsing, development and media workload, including a periodic connection burst. Restart to change modes. The terminal prints a private session link. Port zero selects an available loopback port. Ctrl-C stops collection.
+
+## Investigate a connection
+
+The app opens on the **Flow map**. App nodes connect to remote endpoints, and line width shows the number of sampled sockets in that group. It does not show transferred bytes. Click an app to isolate its endpoints. Click a destination to filter by it. Hover a line to read its socket count, protocols and states. Search, protocol and address-scope filters apply across every view.
+
+The **Connections** view is a sortable socket ledger with a filtered CSV export. Select a row to inspect its observed state, endpoints, name-based app category and first-seen time. The mini chart tracks the visible socket count over the recent in-memory samples. The host interface rate is shown separately because it is not attributable to individual sockets.
+
+The **City** view remains available for exploration. Its towers group applications and remote addresses, and selecting them narrows the same inventory. The moving lights are illustrative relationships.
 
 ## Read the city
 
@@ -52,7 +60,7 @@ Enhanced mode reads accessible /proc/net/tcp and tcp6. It requests no additional
 
 ## History and privacy
 
-Pause or scrub through the latest 60 received samples. Replay at 1×, 2× or 4×. Field guide lets you disable browser retention, clear old samples and export the displayed sample locally. With --history N, the guide also lists saved disk samples, storage consumption and a clear action. History files may contain sensitive metadata. **--privacy masks process names, PIDs and addresses before transmission, storage and export.** The browser retains visual relationships and timing.
+Pause or scrub through the latest 60 received samples. The default activity chart summarizes these samples. Replay at 1×, 2× or 4×. Field guide lets you disable browser retention, clear old samples and export the displayed sample locally. With --history N, the guide also lists saved disk samples, storage consumption and a clear action. History files may contain sensitive metadata. **--privacy masks process names, PIDs and addresses before transmission, storage and export.** The browser retains visual relationships and timing.
 
 ## Architecture
 
@@ -72,7 +80,7 @@ The repository contains the Python service and packaged browser modules in inter
 
 ```sh
 python -m unittest discover -s tests
-python tests/browser.py --capture docs/assets/demo.png
+python tests/browser.py --capture docs/assets/flow-map.png
 python -m benchmarks.engine
 ```
 
@@ -96,6 +104,6 @@ These are development measurements. Hardware targets are 60 FPS for a modest cit
 
 The proposed distribution license is MIT, pending maintainer review before publication.
 
-[Watch the captured demo](docs/assets/demo.mp4) · [Benchmark details](docs/BENCHMARKS.md) · [Launch materials](docs/LAUNCH.md)
+[Watch the captured demo](docs/assets/flow-map.mp4) · [Benchmark details](docs/BENCHMARKS.md) · [Launch materials](docs/LAUNCH.md)
 
-The final headless Firefox smoke test on the available AMD A4-9125 recorded **8 draws/s in Auto and 4 in Low** with 25 buildings and 18 routes. Both were below target. The test also verified the installed live masked view and collected browser console errors. See the benchmark notes for scope and reproduction.
+Brief headless Firefox diagnostics on the available AMD A4-9125 varied between 7–8 draws/s in Auto and 4–14 in Low with 25 buildings and 18 routes. These runs are too short and variable to qualify performance. The latest browser test verified live masked collection and recorded no console errors. See the benchmark notes for scope and reproduction.

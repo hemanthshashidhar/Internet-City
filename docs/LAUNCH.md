@@ -2,7 +2,7 @@
 
 ## X
 
-Internet City turns your Linux computer's visible network connections into an explorable city. Pick a tower to inspect its sockets, pause a moment, or replay recent observations. It runs locally. Demo mode lets you explore and record the same interface with synthetic data.
+Internet City maps live, locally sampled application-to-endpoint relationships, lets you sort and inspect the underlying sockets, and offers an explorable city view. Pause and replay recent observations. Demo mode provides synthetic data for a safe walkthrough.
 
 ## Reddit
 
@@ -14,7 +14,7 @@ The Linux collector uses psutil without root, with optional procfs queue counter
 
 ## Technical description
 
-A Python/aiohttp service normalizes sampled socket inventory, derives lifecycle changes, applies privacy transformations and synchronizes an inspectable procedural city. An isometric Canvas renderer aggregates network relationships; SQLite stores optional compressed snapshots.
+A Python/aiohttp service normalizes sampled socket inventory, derives lifecycle changes, applies privacy transformations and synchronizes an application-to-endpoint graph, sortable socket ledger and isometric city. The browser shares search and scope filters across the views; SQLite stores optional compressed snapshots.
 
 ## Resume description
 
@@ -25,8 +25,8 @@ Built a local-first Linux network observability application with unprivileged co
 Install the package, Firefox and ffmpeg. From the checkout run the following commands. The harness starts a private demo, checks interactions and records actual browser frames. The clip is a time-lapse of captured frames.
 
 ```sh
-python tests/browser.py --capture docs/assets/demo.png --frames /tmp/internet-city-frames
-ffmpeg -framerate 4 -i /tmp/internet-city-frames/%03d.png -vf scale=960:-2 -pix_fmt yuv420p demo.mp4
+python tests/browser.py --capture docs/assets/flow-map.png --frames /tmp/internet-city-frames
+ffmpeg -framerate 4 -i /tmp/internet-city-frames/%03d.png -vf scale=960:-2 -pix_fmt yuv420p docs/assets/flow-map.mp4
 ```
 
 The checked-in demo clip and social preview are under docs/assets. No live observations are used.

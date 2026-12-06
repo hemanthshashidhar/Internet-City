@@ -9,6 +9,8 @@ flowchart LR
   F --> S[Optional bounded SQLite archive]
   F --> W[Authenticated WebSocket]
   W --> I[Browser socket index]
+  I --> F[Grouped application to endpoint graph]
+  I --> L[Sortable connection ledger]
   I --> C[Isometric city and inspector]
   I --> T[Recent timeline]
 ```
@@ -26,3 +28,5 @@ Ground and skyline geometry are cached on separate local canvas surfaces. Animat
 Delta frames also carry a compact events array grouping process discoveries, opened/updated/closed socket IDs, host aggregate interface statistics, and newly generated alerts. Activity summaries and collector status accompany every revision. A discovery identifies a newly visible application name in the inventory. It does not establish a process start time. The category is an exact, case-insensitive process-name lookup with an Unclassified fallback. Masked mode suppresses this category.
 
 The UI uses hash-probed stable plots with application and destination halves as preferred starting locations. Ground, traffic and skyline surfaces are stacked in the browser. A short compute budget, lower internal resolution and reduced detail keep Low mode inexpensive. Renderer cadence depends on the browser compositor and available CPU/GPU.
+
+The default view groups sampled sockets by application name and remote endpoint including port. Edge width is logarithmic in observed socket count. It does not encode bytes or packet rate. The ledger retains one row per observed socket up to the 2048 collector limit. Both views share the same protocol, scope, search and app isolation filters. The 60-sample SVG sparkline counts rows visible under the current filters.
