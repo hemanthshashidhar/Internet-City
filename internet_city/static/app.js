@@ -230,6 +230,75 @@ function drawActivity() {
     samples.at(-1).time * 1000,
   ).toLocaleTimeString();
 }
+function drawEvents() {
+  const end = frozen ? samples.indexOf(frozen) : samples.length - 1;
+  const start = Math.max(0, end - 20);
+  const observed = [];
+  for (let i = start + 1; i <= end; i++) {
+    if (
+      samples[i].snapshot ||
+      samples[i].seq !== samples[i - 1].seq + 1 ||
+      samples[i].mode !== samples[i - 1].mode
+    )
+      continue;
+    const before = new Map(samples[i - 1].rows.map((row) => [row.id, row]));
+    const after = new Map(samples[i].rows.map((row) => [row.id, row]));
+    for (const [id, row] of after) {
+      const prior = before.get(id);
+      if (!prior)
+        observed.push({ kind: "OPEN", row, frame: samples[i], index: i });
+      else if (prior.state !== row.state)
+        observed.push({
+          kind: "STATE",
+          row,
+          previous: prior.state,
+          frame: samples[i],
+          index: i,
+        });
+    }
+    for (const [id, row] of before)
+      if (!after.has(id))
+        observed.push({
+          kind: "NO LONGER OBSERVED",
+          row,
+          frame: samples[i - 1],
+          index: i - 1,
+        });
+  }
+  observed.sort((a, b) => b.index - a.index);
+  const recent = observed.slice(0, 12);
+  const feed = $("eventFeed");
+  feed.replaceChildren(
+    ...recent.map((event) => {
+      const item = document.createElement("li");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "event-entry";
+      const when = document.createElement("time");
+      when.textContent = new Date(
+        event.frame.time * 1000,
+      ).toLocaleTimeString();
+      const headline = document.createElement("strong");
+      headline.textContent = event.kind;
+      const detail = document.createElement("span");
+      detail.textContent =
+        event.kind === "STATE"
+          ? `${event.row.app} · ${event.previous} → ${event.row.state} · ${endpoint(event.row.remote)}`
+          : `${event.row.app} · ${event.row.protocol} · ${endpoint(event.row.remote)} · ${event.row.state}`;
+      button.append(when, headline, detail);
+      button.onclick = () => {
+        frozen = samples[event.index];
+        selected = event.row.id;
+        render();
+      };
+      item.append(button);
+      return item;
+    }),
+  );
+  $("eventSummary").textContent = observed.length
+    ? `${observed.length} change${observed.length === 1 ? "" : "s"} in recent samples`
+    : "No changes observed in recent samples";
+}
 function drawLedger(matches) {
   const value = (row) =>
     sort.key === "remote" ? endpoint(row.remote) : row[sort.key] || "";
@@ -367,6 +436,7 @@ function render() {
   if (matches.length > 100)
     list.append("Showing first 100. Search to narrow the list.");
   drawActivity();
+  drawEvents();
   if (view === "flow") drawFlowMap(matches);
   if (view === "ledger") drawLedger(matches);
   const inspected = matches.filter(

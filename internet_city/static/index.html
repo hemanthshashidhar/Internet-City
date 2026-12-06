@@ -132,6 +132,13 @@
             <span id="sampleOldest">—</span><span id="sampleNewest">—</span>
           </div>
         </section>
+        <section class="event-card" aria-label="Recent connection changes">
+          <div class="activity-heading">
+            <small>OBSERVED CHANGES</small><span id="eventSummary">Waiting for samples</span>
+          </div>
+          <ol id="eventFeed" aria-live="polite"></ol>
+          <p class="event-note">Socket opens, state changes and disappearances between samples. Disappearance means no longer observed.</p>
+        </section>
         <p id="alert" role="status"></p>
         <p id="selectionSummary" class="selection-summary">
           Select an application or destination to see its observed connections.

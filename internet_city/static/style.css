@@ -498,6 +498,64 @@ tbody tr:focus {
   height: 47px;
   margin-top: 7px;
 }
+.event-card {
+  margin: 1rem 0;
+  padding: 0.85rem;
+  border: 1px solid var(--line, #294047);
+  border-radius: 8px;
+  background: #111a1d;
+}
+#eventFeed {
+  display: grid;
+  gap: 0.35rem;
+  max-height: 260px;
+  overflow: auto;
+  list-style: none;
+  margin: 0.6rem 0;
+  padding: 0;
+}
+.event-entry {
+  display: grid;
+  grid-template-columns: 4.4rem minmax(0, 1fr);
+  width: 100%;
+  gap: 0.45rem;
+  padding: 0.45rem;
+  text-align: left;
+  color: inherit;
+  background: #182326;
+  border: 0;
+  border-left: 2px solid #63c6b5;
+  cursor: pointer;
+}
+.event-entry:hover,
+.event-entry:focus-visible {
+  background: #213236;
+  outline: 2px solid #79d7c4;
+}
+.event-entry time,
+.event-entry strong,
+.event-entry span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.event-entry time {
+  grid-row: span 2;
+  white-space: nowrap;
+}
+.event-entry strong { margin-left: 0; }
+.event-entry span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.event-entry time,
+.event-note {
+  color: #a2b4b0;
+  font-size: 0.75rem;
+}
+.event-note { margin: 0; }
 .activity-area {
   fill: #66b6a329;
 }
