@@ -137,7 +137,7 @@ export function city(canvas, select) {
   }
   function draw(t) {
     requestAnimationFrame(draw);
-    if (document.hidden) return;
+    if (document.hidden || canvas.hidden) return;
     if (t - report >= 1000) {
       fps = Math.round((draws * 1000) / (t - report));
       draws = 0;

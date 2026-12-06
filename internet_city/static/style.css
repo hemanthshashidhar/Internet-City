@@ -287,3 +287,254 @@ output {
 .atlas .legend {
   pointer-events: none;
 }
+.atlas [hidden] {
+  display: none;
+}
+.atlas[data-view="flow"] .legend,
+.atlas[data-view="flow"] .tools,
+.atlas[data-view="ledger"] .legend,
+.atlas[data-view="ledger"] .tools {
+  display: none;
+}
+.view-tabs {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: 12px;
+  display: flex;
+  gap: 3px;
+  padding: 4px;
+  transform: translateX(-50%);
+  border: 1px solid #405656;
+  border-radius: 8px;
+  background: #132024ef;
+  box-shadow: 0 8px 28px #06101477;
+}
+.view-tabs button {
+  min-width: 82px;
+  padding: 7px 12px;
+  border-color: transparent;
+  color: #a9bfba;
+  background: transparent;
+  font-size: 12px;
+}
+.view-tabs button[aria-selected="true"] {
+  border-color: #56736a;
+  color: #e4f4eb;
+  background: #29403b;
+}
+.tools {
+  bottom: 16px;
+}
+.legend {
+  bottom: 22px;
+}
+#flowMap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 54px 20px 58px;
+  overflow: visible;
+  background: radial-gradient(
+    ellipse at 50% 55%,
+    #223539 0,
+    #142329 58%,
+    #101c23 100%
+  );
+}
+.map-column {
+  fill: #90aaa3;
+  font: 600 11px monospace;
+  letter-spacing: 2px;
+}
+.map-note {
+  fill: #91aaa2;
+  font: 12px system-ui;
+}
+.flow-edge {
+  fill: none;
+  stroke: #e6bd7b;
+  stroke-opacity: 0.38;
+  cursor: pointer;
+  transition: stroke-opacity 0.16s ease;
+}
+.flow-edge.udp {
+  stroke: #77c7bb;
+  stroke-dasharray: 5 5;
+}
+.flow-edge:hover,
+.flow-edge:focus {
+  stroke-opacity: 0.95;
+}
+.flow-node {
+  cursor: pointer;
+  outline: none;
+}
+.flow-node rect {
+  fill: #1b2c31;
+  stroke: #49635e;
+  transition:
+    fill 0.15s ease,
+    stroke 0.15s ease;
+}
+.app-node rect {
+  stroke: #56877b;
+}
+.destination-node rect {
+  stroke: #94745a;
+}
+.flow-node text {
+  fill: #e1eee8;
+  font: 13px system-ui;
+  pointer-events: none;
+}
+.flow-node:hover rect,
+.flow-node:focus rect {
+  fill: #2b4643;
+  stroke: #e5c083;
+  stroke-width: 1.5px;
+}
+.ledger-heading {
+  position: absolute;
+  inset: 24px 30px auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.ledger-heading p {
+  margin-top: 5px;
+  font-size: 12px;
+}
+.table-wrap {
+  position: absolute;
+  inset: 98px 24px 78px;
+  overflow: auto;
+  border: 1px solid #34494a;
+  border-radius: 7px;
+  background: #101b20cc;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+th {
+  position: sticky;
+  top: 0;
+  color: #9fb9b0;
+  background: #1a2a2e;
+  font: 600 10px monospace;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+th button {
+  border: 0;
+  padding: 11px 10px;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+td {
+  max-width: 260px;
+  padding: 10px;
+  overflow-wrap: anywhere;
+  border-top: 1px solid #273a3e;
+  color: #c9d8d2;
+}
+tbody tr {
+  cursor: pointer;
+}
+tbody tr:hover,
+tbody tr:focus {
+  background: #24403b;
+  outline: none;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  row-gap: 12px;
+}
+.metrics b {
+  font-variant-numeric: tabular-nums;
+}
+.host-rate {
+  padding: 0 0 13px;
+}
+.host-rate b {
+  display: block;
+  margin-top: 5px;
+  color: #e8c68d;
+  font: 500 15px monospace;
+}
+.change-count {
+  color: #89a69c;
+  font: 11px monospace;
+}
+.activity-card {
+  margin: 14px 0 16px;
+  padding: 10px 11px 8px;
+  border: 1px solid #34484a;
+  border-radius: 6px;
+  background: #101b20;
+}
+.activity-heading,
+.activity-scale {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.activity-heading span,
+.activity-scale {
+  color: #92aaa3;
+  font: 10px monospace;
+}
+#activityChart {
+  width: 100%;
+  height: 47px;
+  margin-top: 7px;
+}
+.activity-area {
+  fill: #66b6a329;
+}
+.activity-line {
+  fill: none;
+  stroke: #8bd8b8;
+  stroke-width: 1.8;
+  vector-effect: non-scaling-stroke;
+}
+@media (max-width: 800px) {
+  .view-tabs button {
+    min-width: 66px;
+    padding-inline: 8px;
+  }
+  .tools {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .atlas {
+    height: 58vh;
+  }
+  .view-tabs {
+    left: 12px;
+    bottom: 10px;
+    transform: none;
+  }
+  .legend {
+    bottom: 62px;
+  }
+  .ledger-heading {
+    inset: 62px 12px auto;
+  }
+  .ledger-heading p {
+    max-width: 180px;
+  }
+  .table-wrap {
+    inset: 130px 10px 60px;
+  }
+}

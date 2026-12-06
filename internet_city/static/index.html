@@ -15,14 +15,72 @@
       ><strong id="mode">CONNECTING</strong>
     </header>
     <main>
-      <section class="atlas">
+      <section class="atlas" data-view="flow">
         <div class="title">
           <small>NETWORK ATLAS</small>
-          <h2>Metropolitan view</h2>
+          <h2 id="viewTitle">Connection pathways</h2>
         </div>
         <canvas
+          id="cityViewport"
           aria-label="Interactive isometric network city. Use the inventory for keyboard selection."
+          hidden
         ></canvas>
+        <svg
+          id="flowMap"
+          role="group"
+          aria-label="Application to destination connection map"
+        ></svg>
+        <section id="ledger" aria-label="Observed connections" hidden>
+          <div class="ledger-heading">
+            <div>
+              <small>OBSERVED SOCKETS</small>
+              <p id="ledgerSummary">
+                Each row is a sampled socket. Rate figures are host-wide.
+              </p>
+            </div>
+            <button id="downloadCsv">Export filtered CSV</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th><button data-sort="app">Application</button></th>
+                  <th><button data-sort="protocol">Transport</button></th>
+                  <th><button data-sort="remote">Remote endpoint</button></th>
+                  <th><button data-sort="state">State</button></th>
+                  <th>First seen</th>
+                </tr>
+              </thead>
+              <tbody id="connectionRows"></tbody>
+            </table>
+          </div>
+        </section>
+        <div class="view-tabs" role="tablist" aria-label="Network views">
+          <button
+            id="cityTab"
+            role="tab"
+            aria-controls="cityViewport"
+            aria-selected="false"
+          >
+            City
+          </button>
+          <button
+            id="flowTab"
+            role="tab"
+            aria-controls="flowMap"
+            aria-selected="true"
+          >
+            Flow map
+          </button>
+          <button
+            id="ledgerTab"
+            role="tab"
+            aria-controls="ledger"
+            aria-selected="false"
+          >
+            Connections
+          </button>
+        </div>
         <div class="tools">
           <button id="reset">Reset view</button
           ><label
@@ -44,10 +102,40 @@
         <h2>Network activity</h2>
         <p id="status" role="status">Connecting to collector…</p>
         <div class="metrics">
-          <div><small>SOCKETS</small><b id="count">—</b></div>
-          <div><small>HOST ↓ / ↑</small><b id="rates">—</b></div>
+          <div><small>VISIBLE SOCKETS</small><b id="count">—</b></div>
+          <div><small>APPLICATIONS</small><b id="appsCount">—</b></div>
+          <div><small>REMOTE ENDPOINTS</small><b id="destCount">—</b></div>
+          <div><small>ESTABLISHED TCP</small><b id="activeCount">—</b></div>
         </div>
+        <div class="host-rate">
+          <small
+            title="Aggregate receive and send rates across host network interfaces"
+            >HOST INTERFACE RATE ↓ / ↑</small
+          ><b id="rates">—</b>
+        </div>
+        <div id="changeCount" class="change-count">
+          Waiting for first sample
+        </div>
+        <section class="activity-card">
+          <div class="activity-heading">
+            <small>RECENT SOCKETS</small
+            ><span id="sampleCount">Waiting for samples</span>
+          </div>
+          <svg
+            id="activityChart"
+            viewBox="0 0 300 52"
+            preserveAspectRatio="none"
+            role="img"
+            aria-label="Visible socket count across recent samples"
+          ></svg>
+          <div class="activity-scale">
+            <span id="sampleOldest">—</span><span id="sampleNewest">—</span>
+          </div>
+        </section>
         <p id="alert" role="status"></p>
+        <p id="selectionSummary" class="selection-summary">
+          Select an application or destination to see its observed connections.
+        </p>
         <label
           >Search inventory<input
             id="search"
