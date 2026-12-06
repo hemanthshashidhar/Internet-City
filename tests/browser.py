@@ -129,6 +129,10 @@ def run(capture, frames):
                     "const s=document.querySelector('#search');s.value='';s.dispatchEvent(new Event('input'));document.querySelector('#pause').click()"
                 )
                 js("document.querySelector('#cityTab').click()")
+                time.sleep(0.3)
+                assert js(
+                    "return !document.querySelector('#cityViewport').hidden && document.querySelector('#cityViewport').clientWidth>0"
+                )
                 js("""const c=document.querySelector('canvas'),rect=c.getBoundingClientRect();
                   outer:for(let y=rect.height*.35;y<rect.height*.75;y+=8)
                     for(let x=rect.width*.25;x<rect.width*.75;x+=8){
