@@ -112,6 +112,10 @@ def run(capture, frames):
                         break
                     time.sleep(0.1)
                 assert js("return document.querySelectorAll('#list button').length") >= 36
+                assert (
+                    js("return document.querySelector('#flowTab').getAttribute('aria-selected')")
+                    == "true"
+                )
                 js(
                     "document.querySelector('#list button').click();document.querySelector('#pause').click()"
                 )
@@ -124,6 +128,7 @@ def run(capture, frames):
                 js(
                     "const s=document.querySelector('#search');s.value='';s.dispatchEvent(new Event('input'));document.querySelector('#pause').click()"
                 )
+                js("document.querySelector('#cityTab').click()")
                 js("""const c=document.querySelector('canvas'),rect=c.getBoundingClientRect();
                   outer:for(let y=rect.height*.35;y<rect.height*.75;y+=8)
                     for(let x=rect.width*.25;x<rect.width*.75;x+=8){
@@ -152,9 +157,33 @@ def run(capture, frames):
                 js(
                     "const p=document.querySelector('#proto');p.value='All';p.dispatchEvent(new Event('change'))"
                 )
+                js("document.querySelector('#flowTab').click()")
+                assert js("return document.querySelectorAll('#flowMap .flow-edge').length") > 0
+                assert "Connection pathways" in js(
+                    "return document.querySelector('#viewTitle').textContent"
+                )
+                js(
+                    "document.querySelector('#flowMap .app-node').dispatchEvent(new MouseEvent('click',{bubbles:true}))"
+                )
+                assert js("return document.querySelector('#count').textContent") != "0"
+                js(
+                    "const e=document.querySelector('#flowMap .flow-edge');e.focus();e.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))"
+                )
+                assert "First seen" in js("return document.querySelector('#inspect').textContent")
+                js("document.querySelector('#ledgerTab').click()")
+                assert js("return document.querySelectorAll('#connectionRows tr').length") > 0
+                js("document.querySelector('[data-sort=remote]').click()")
+                js("document.querySelector('#flowTab').click()")
+                if js("return document.querySelector('#isolate').textContent.includes('Show all')"):
+                    js("document.querySelector('#isolate').click()")
+                js(
+                    "document.querySelector('#search').value='';document.querySelector('#search').dispatchEvent(new Event('input'))"
+                )
+                js("document.querySelector('#cityTab').click()")
                 js("document.querySelector('#help').click()")
                 assert js("return document.querySelector('dialog').open")
                 js("document.querySelector('#close').click()")
+                js("document.querySelector('#flowTab').click()")
                 if frames:
                     frames.mkdir(parents=True, exist_ok=True)
                     for i in range(12):
