@@ -15,3 +15,5 @@ Orbit, pan and zoom are implemented. Guided tours, continuous selection tracking
 A normal Linux user can see only the sockets exposed by its network namespace and security policy. Running doctor inside the restricted development sandbox returned zero visible sockets. Loopback integration tests exercised actual local sockets in an authorized environment outside that restriction.
 
 Hosted CI and a clone from committed history remain unverified.
+
+Firefox headless city diagnostics on this development host varied between about 6 and 10 draws/s in Auto/Low during acceptance runs. These short measurements use a software-rendered headless browser and are below the 30 FPS low-quality target; they do not predict performance on the intended Iris Xe laptop. A sustained, target-hardware benchmark remains required before making performance claims.

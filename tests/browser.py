@@ -112,6 +112,17 @@ def run(capture, frames):
                         break
                     time.sleep(0.1)
                 assert js("return document.querySelectorAll('#list button').length") >= 36
+                for _ in range(30):
+                    if js("return document.querySelectorAll('#eventFeed .event-entry').length"):
+                        break
+                    time.sleep(0.1)
+                assert js("return document.querySelectorAll('#eventFeed .event-entry').length") > 0
+                assert "NO LONGER OBSERVED" in js(
+                    "return document.querySelector('#eventFeed').textContent"
+                ) or "OPEN" in js("return document.querySelector('#eventFeed').textContent")
+                js("document.querySelector('#eventFeed .event-entry').click()")
+                assert "REPLAY" in js("return document.querySelector('#mode').textContent")
+                js("document.querySelector('#pause').click()")
                 assert (
                     js("return document.querySelector('#flowTab').getAttribute('aria-selected')")
                     == "true"

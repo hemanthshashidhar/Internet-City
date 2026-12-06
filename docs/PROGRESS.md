@@ -19,12 +19,6 @@ The documented local package build succeeded in a clean virtual environment from
 
 ## Git and continuation
 
-The initial local commits group the completed implementation, verification suite, and release materials. They use the authenticated maintainer’s GitHub noreply identity. Four follow-up commits checkpoint this iteration:
-- 62f2865 adds the flow explorer and ledger.
-- 847550c covers the new interactions in Firefox.
-- d1582c2 stabilizes the city view transition check.
-- 702e718 updates the docs and synthetic launch assets.
+Eight local follow-up commits are unpushed. Latest feature checkpoint `6767e20` adds a retained-sample change feed with click-through replay for observed socket opens, state changes and disappearances. The Python suite passed 12 tests. The final Firefox headless run passed demo and masked live paths, desktop and 420 px layouts, with no console errors. Its city diagnostic varied between 6 and 10 draws/s across runs, far below the Low target and measured in software-rendered headless Firefox, not on Iris Xe.
 
-The listed feature, test and asset commits are local and have not been pushed. No app server is intentionally left running. Resume with `.venv/bin/internet-city --live`. The next engineering priority is to inspect the live flow map with the maintainer and refine based on that feedback, then perform sustained rendering and memory measurements on Iris Xe. Run the release checklist before publishing.
-
-Interactive investigation update: all 12 Python tests passed outside the source tree in 14.034 seconds. The final Firefox BiDi run passed demo-to-flow navigation, canvas hit testing after an explicit view transition, application isolation, keyboard activation of a flow, ledger selection and sorting, filters, the 420 px viewport, and live masked collection. It recorded no browser console errors. Twelve Python integration tests, the Node state-contract check, Ruff and JS syntax checks passed. The latest headless canvas diagnostic reported 7 draws/s in Auto and 14 in Low with 25 buildings. Earlier snapshots varied, so a sustained target-hardware run is still needed.
+No app server is intentionally left running. Launch `.venv/bin/internet-city --live` for passive live collection or `.venv/bin/internet-city --demo` for synthetic data. Next priorities: improve deterministic demo scenarios for investigation, then measure sustained rendering and memory on Iris Xe and complete release qualification. Public launch assets must continue using demo data.
